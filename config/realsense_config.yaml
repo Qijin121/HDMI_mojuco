@@ -1,0 +1,85 @@
+# RealSense D435 深度相机配置文件
+
+# ============ 相机硬件设置 ============
+DEPTH_WIDTH: 640           # 深度图像宽度 (建议: 320, 480, 640)
+DEPTH_HEIGHT: 480          # 深度图像高度 (建议: 240, 360, 480)
+DEPTH_FPS: 30              # 帧率 (建议: 15, 30, 60)
+
+# ============ 深度范围处理 ============
+DEPTH_CLIP_MIN: 0.1        # 最小裁剪值 (米), 对应距离相机 10cm
+DEPTH_CLIP_MAX: 4.0        # 最大裁剪值 (米), 对应距离相机 4m
+DEPTH_ENABLE_CLIP: true    # 启用深度值裁剪
+
+# ============ 无效数据处理 ============
+DEPTH_SANITIZE: true                    # 处理 NaN/inf 值
+DEPTH_FLOOR: 0.0                        # 底部深度值 (meter)
+DEPTH_INVALID_FILL: 0.0                 # 无效像素填充值
+DEPTH_DROP_INVALID_FRAMES: true         # 丢弃包含无效数据的帧
+DEPTH_INVALID_ABS_MAX: 100.0            # 无效帧判断阈值
+
+# ============ 百分位数重映射 ============
+# 将百分位数范围重映射到目标范围
+# 用于自适应调整深度数据的范围
+DEPTH_REMAP_TO_TARGET: true
+DEPTH_TARGET_MIN: 0.1                   # 目标最小值 (meters)
+DEPTH_TARGET_MAX: 4.0                   # 目标最大值 (meters)
+DEPTH_REMAP_PERCENTILE_LOW: 1.0         # 下百分位数 (%)
+DEPTH_REMAP_PERCENTILE_HIGH: 99.0       # 上百分位数 (%)
+
+# ============ 调试选项 ============
+DEPTH_PRINT_STATS: true                 # 打印深度统计 (min/max/mean)
+DEPTH_DEBUG_VALUES: true                # 打印详细调试信息
+DEPTH_DEBUG_STRIDE: 30                  # 调试信息打印间隔 (帧数)
+DEPTH_DEBUG_NUM_VALUES: 12              # 打印的样本值数量
+
+# ============ 数据保存 ============
+SAVE_DEPTH_NPY: false                   # 是否保存深度数据为 .npy 文件
+DEPTH_SAVE_DIR: "depth_debug_real"      # 保存目录
+DEPTH_SAVE_STRIDE: 1                    # 保存间隔 (1=每帧, n=每n帧)
+
+# ============ ZMQ 通信 ============
+DEPTH_PORT: 5573                        # ZMQ 发布端口
+
+# ============ 预设配置 ============
+# 取消注释下面的预设配置之一即可快速切换场景
+
+# 近距离精密操控 (如抓取, 0.1-1.5m)
+# DEPTH_CLIP_MIN: 0.05
+# DEPTH_CLIP_MAX: 1.5
+# DEPTH_REMAP_TARGET_MIN: 0.0
+# DEPTH_REMAP_TARGET_MAX: 1.0
+# DEPTH_FPS: 30
+# DEPTH_WIDTH: 640
+# DEPTH_HEIGHT: 480
+
+# 中距离操控 (如搬运, 0.1-3.0m)
+# DEPTH_CLIP_MIN: 0.1
+# DEPTH_CLIP_MAX: 3.0
+# DEPTH_REMAP_TARGET_MIN: 0.0
+# DEPTH_REMAP_TARGET_MAX: 1.0
+# DEPTH_FPS: 30
+# DEPTH_WIDTH: 640
+# DEPTH_HEIGHT: 480
+
+# 远距离导航 (0.2-5.0m)
+# DEPTH_CLIP_MIN: 0.2
+# DEPTH_CLIP_MAX: 5.0
+# DEPTH_REMAP_TO_TARGET: false
+# DEPTH_FPS: 15
+# DEPTH_WIDTH: 480
+# DEPTH_HEIGHT: 360
+
+# 低延迟模式 (用于要求实时性的任务)
+# DEPTH_FPS: 60
+# DEPTH_WIDTH: 480
+# DEPTH_HEIGHT: 360
+# DEPTH_SANITIZE: false
+# DEPTH_DEBUG_VALUES: false
+# DEPTH_PRINT_STATS: false
+
+# 高稳定性模式 (用于要求准确的任务)
+# DEPTH_FPS: 15
+# DEPTH_WIDTH: 640
+# DEPTH_HEIGHT: 480
+# DEPTH_DROP_INVALID_FRAMES: true
+# DEPTH_INVALID_ABS_MAX: 100.0

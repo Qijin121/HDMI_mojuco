@@ -1,0 +1,39 @@
+ROBOT_SCENE: "data/robots/g1/g1_29dof_rubberhand-suitcase.xml" # Robot scene, for Sim2Sim
+
+ENABLE_ELASTIC_BAND: True # Virtual spring band, used for lifting h1
+
+SIMULATE_DT: 0.005  # Need to be larger than the runtime of viewer.sync()
+VIEWER_DT: 0.02  # Viewer update time
+
+USE_JOYSTICK: 0 # Simulate Unitree WirelessController using a gamepad (0: disable, 1: enable)
+
+ENABLE_DEPTH_CAMERA: True
+DEPTH_CAMERA_NAME: "front_cam"
+DEPTH_LINK_NAME: "d435_link"
+DEPTH_WIDTH: 160
+DEPTH_HEIGHT: 120
+DEPTH_AS_METERS: False
+DEPTH_TARGET_MIN: 0.1
+DEPTH_TARGET_MAX: 4.0
+DEPTH_REMAP_TO_TARGET: False
+DEPTH_REMAP_PERCENTILE_LOW: 1.0
+DEPTH_REMAP_PERCENTILE_HIGH: 99.0
+DEPTH_ENABLE_CLIP: False
+DEPTH_SANITIZE: True
+DEPTH_FLOOR: 0.0
+DEPTH_INVALID_FILL: 0.0
+DEPTH_DROP_INVALID_FRAMES: True
+DEPTH_INVALID_ABS_MAX: 100.0
+DEPTH_CLIP_MIN: 0.001
+DEPTH_CLIP_MAX: 4.0
+SAVE_DEPTH_NPY: False
+DEPTH_SAVE_STRIDE: 1
+DEPTH_SAVE_DIR: "depth_debug"
+DEPTH_PRINT_STATS: False
+DEPTH_DEBUG_VALUES: True
+DEPTH_DEBUG_STRIDE: 10
+DEPTH_DEBUG_NUM_VALUES: 16
+ENABLE_DEPTH_ZMQ_PUBLISH: True
+depth_publish_rate: 30
+
+publish_object_names: ["suitcase", "pelvis"]
